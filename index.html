@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="sv">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <!-- On skolappar.org Kotten, Skolappar's home button, floats at the top left: the 80 × 80 px there stay
+       empty (style.css, .bar). -->
+  <title>Skuggor och skillnader med Kotten – titta noga</title>
+  <meta name="description" content="Titta noga med Kotten: dra bilden till rätt skugga, hitta vad som har ändrats bakom gardinen och tryck på den som inte passar ihop. För förskolan, 3–5 år.">
+  <meta name="theme-color" content="#5b4aa8">
+  <meta name="skolappar:version" content="1.0.0">
+  <meta name="skolappar:updated" content="2026-12-05">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icon.svg">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="style.css">
+  <!-- Skolappar's snippet: anonymous counts of how the app is used, for its maker. Remove the line to opt out. -->
+  <script src="https://www.skolappar.org/kotten.js" defer></script>
+</head>
+<body>
+  <main id="app" class="app">
+    <header class="bar">
+      <button class="icon-button" id="home" type="button" aria-label="Tillbaka till bilderna" hidden>🏠</button>
+      <div class="progress" id="progress" role="progressbar" aria-label="Hur långt du har kommit" aria-valuemin="0" aria-valuemax="5" aria-valuenow="0"></div>
+      <button class="icon-button" id="speak" type="button" aria-label="Säg det igen">🗣️</button>
+      <button class="icon-button" id="sound" type="button" aria-label="Ljud på" aria-pressed="true">🔊</button>
+    </header>
+
+    <!-- Start: Kotten and three pictures – nothing to read -->
+    <section class="screen" id="start">
+      <div class="hello">
+        <button class="kotten-button" id="hello" type="button" aria-label="Kotten säger hej"><img src="kotten/hej.svg" alt="Kotten vinkar"></button>
+        <p class="bubble" id="hello-text">Hej! Jag är Kotten. Vill du leka med mig? Tryck på en bild.</p>
+      </div>
+      <div class="menu" id="menu"></div>
+      <p class="trains">Tränar: iakttagelse, former och minne – matematik och språk i Lpfö 18</p>
+      <details class="adult">
+        <summary>För vuxna</summary>
+        <p id="today" class="today"></p>
+        <p><b>Gratis</b> – ingen reklam, inga köp, inget sparas utanför enheten.</p>
+        <p><b>Vad barnet övar:</b> att titta noga och se likheter och skillnader.</p>
+        <ul>
+          <li><b>Skuggor</b> – dra bilden till skuggan med samma form. Först två skuggor som är helt olika, sedan tre, till sist fyra som liknar varandra (djur, flaskor, runda saker, mössor och hattar).</li>
+          <li><b>Vad har ändrats?</b> – titta på hyllan, tryck på ögonen när barnet är klart, Kotten drar för gardinen och ändrar en sak: något försvinner, byter färg eller flyttar sig. Barnet trycker där. Barnet bestämmer själv hur länge det tittar.</li>
+          <li><b>Vilken passar inte?</b> – tre eller fyra bilder, en passar inte ihop: en annan form, en annan färg eller inte samma sorts sak (djur, frukt, kläder, saker man åker med).</li>
+        </ul>
+        <p><b>Lpfö 18:</b> förskolan ska ge varje barn förutsättningar att utveckla sin förmåga att urskilja, uttrycka, undersöka och använda matematiska begrepp och sambanden mellan dem – här form, läge och rumsuppfattning (var stod saken?), och att sortera och jämföra. Barnet får också utveckla sin förmåga att föra och följa resonemang (varför passar den inte?), sin koncentration och sin förmåga att iaktta och reflektera, och ett nyanserat talspråk med ord för former, färger och sorters saker.</p>
+        <p><b>Prata om det tillsammans:</b></p>
+        <ul>
+          <li>Fråga ”hur visste du det?” – låt barnet peka och berätta vad det tittade på: formen, färgen, platsen.</li>
+          <li>Leka skuggor på riktigt: en ficklampa mot väggen och några leksaker. Vems skugga är det?</li>
+          <li>Spela ”vad har ändrats?” på bordet med tre eller fyra saker – och låt barnet trolla för dig.</li>
+        </ul>
+        <p>Allt läses upp av Kotten, och bilderna visar vad barnet ska göra – barnet behöver inte kunna läsa. Fel kostar ingenting: Kotten ger en ledtråd, och efter två försök visar Kotten svaret. Ingen tid, inga poäng att förlora. Det blir svårare i små steg när det går bra, och lättare igen när det är svårt.</p>
+        <p>Inga konton och inga uppgifter om barnet. Det enda som sparas är hur långt barnet kommit, stjärnor, dagens omgångar och om ljudet är på – bara på den här enheten.</p>
+        <p>Röst: Voice: OmniVoice (k2-fsa, CC BY-NC). Built with Higgs Materials licensed from Boson AI USA, Inc., Copyright Boson AI USA, Inc., All Rights Reserved and Meta Llama 3 licensed under the Meta Llama 3 Community License, Copyright Meta Platforms, Inc., All Rights Reserved.</p>
+        <p>Kotten är Skolappars figur. Bilderna är ritade för Skolappars appar.</p>
+      </details>
+      <p class="version" id="version"></p>
+      <p class="version">Röst: OmniVoice · CC BY-NC</p>
+    </section>
+
+    <!-- A task: the play area, and Kotten saying what to do -->
+    <section class="screen" id="task" hidden>
+      <div class="stage" id="stage"></div>
+      <div class="say">
+        <img class="kotten" id="kotten" src="kotten/vantar.svg" alt="Kotten">
+        <p class="bubble" id="prompt" aria-live="polite"></p>
+      </div>
+    </section>
+
+    <!-- The end of a round: Kotten cheers, and one big way on -->
+    <section class="screen" id="done" hidden>
+      <div class="hero">
+        <img class="kotten big" src="kotten/jublar.svg" alt="Kotten jublar">
+        <div class="reward" id="reward" aria-hidden="true"></div>
+      </div>
+      <p class="stars" id="result"></p>
+      <div class="done-buttons">
+        <button class="primary" id="again" type="button" aria-label="En gång till">↻ <span>En gång till</span></button>
+        <button class="secondary" id="back" type="button" aria-label="Tillbaka till bilderna">🏠</button>
+      </div>
+    </section>
+  </main>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
